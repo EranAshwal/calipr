@@ -396,7 +396,7 @@ footer{color:var(--muted);font-size:14px;padding-block:0 32px}
         <span class="lbl">Dating from</span>
         <div class="seg" role="group" aria-label="Dating method">
           <button type="button" id="mode-ga" aria-pressed="true">GA weeks + days</button>
-          <button type="button" id="mode-edd" aria-pressed="false">EDD</button>
+          <button type="button" id="mode-edd" aria-pressed="false">Due date</button>
         </div>
       </div>
       <div class="field" id="f-ga">
@@ -404,14 +404,14 @@ footer{color:var(--muted);font-size:14px;padding-block:0 32px}
         <div class="wd"><input id="ga-w" type="number" inputmode="numeric" min="10" max="42" step="1" placeholder="WW" aria-label="Gestational age, weeks"><span>+</span><input id="ga-d" type="number" inputmode="numeric" min="0" max="6" step="1" placeholder="DD" aria-label="Gestational age, days"></div>
       </div>
       <div class="field" id="f-edd" hidden>
-        <label for="edd">EDD</label>
+        <label for="edd">Due date</label>
         <input id="edd" type="date">
       </div>
       <div class="field" id="f-scan" hidden>
         <label for="scan">Scan date</label>
         <input id="scan" type="date">
       </div>
-      <button type="button" class="linkbtn ga-clear" id="ga-clear" title="Clear the gestational age, EDD and scan date">Clear</button>
+      <button type="button" class="linkbtn ga-clear" id="ga-clear" title="Clear the dating and every measurement in all modules, to start a new scan">Clear all</button>
       <div class="ga-readout" aria-live="polite"><span>GA at scan</span><b id="ga-out">&mdash;</b></div>
       <p class="ga-msg" id="ga-msg" role="alert" hidden></p>
     </div>
@@ -539,19 +539,20 @@ footer{color:var(--muted);font-size:14px;padding-block:0 32px}
           <h3>Due date calculator</h3>
           <div class="stack">
             <div class="field">
-              <label for="cx-edd">EDD</label>
+              <label for="cx-edd">Estimated due date (EDD)</label>
               <input id="cx-edd" type="date">
               <span class="hint" id="cx-edd-src"></span>
             </div>
+            <p class="hint" style="margin:0">With the EDD set, enter a date to get the gestational age on that date, or a gestational age to get its date.</p>
             <div class="calc-row">
-              <div class="field"><label for="cx-date">Date</label><input id="cx-date" type="date"></div>
+              <div class="field"><label for="cx-date">Date to check</label><input id="cx-date" type="date"></div>
               <span class="arrow" aria-hidden="true">&rarr;</span>
-              <div class="calc-out"><span class="lbl">Gestational age</span><b id="cx-ga-out">&mdash;</b></div>
+              <div class="calc-out"><span class="lbl">Gestational age on that date</span><b id="cx-ga-out">&mdash;</b></div>
             </div>
             <div class="calc-row">
-              <div class="field"><label for="cx-w">Gestational age</label><div class="wd"><input id="cx-w" type="number" inputmode="numeric" min="0" max="44" step="1"><span>+</span><input id="cx-d" type="number" inputmode="numeric" min="0" max="6" step="1"></div></div>
+              <div class="field"><label for="cx-w">Gestational age to check</label><div class="wd"><input id="cx-w" type="number" inputmode="numeric" min="0" max="44" step="1"><span>+</span><input id="cx-d" type="number" inputmode="numeric" min="0" max="6" step="1"></div></div>
               <span class="arrow" aria-hidden="true">&rarr;</span>
-              <div class="calc-out"><span class="lbl">Date</span><b id="cx-date-out">&mdash;</b></div>
+              <div class="calc-out"><span class="lbl">Date at that gestational age</span><b id="cx-date-out">&mdash;</b></div>
             </div>
             <p class="hint" id="cx-today"></p>
           </div>
@@ -2281,8 +2282,14 @@ window.FUS=(function(){
     $('efw-calc-lbl').textContent='EFW (Hadlock '+H85[k].n+')'; update()};
   document.querySelectorAll('#efw-mod button').forEach(b=>b.onclick=()=>setMod(b.dataset.mod));
   document.querySelectorAll('#efw .kd-i').forEach(b=>b.onclick=()=>{const p=$(b.getAttribute('aria-controls')),o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));p.hidden=!o});
-  // the Clear in the gestational age bar empties weeks, days, EDD and scan date, so dating can start again
-  $('ga-clear').onclick=()=>{['ga-w','ga-d','edd','scan'].forEach(id=>{const e=$(id); e.value=''; e.dispatchEvent(new Event('input',{bubbles:true}))}); (dating==='ga'?$('ga-w'):$('edd')).focus()};
+  // Clear all in the gestational age bar starts a new scan: it empties the dating and every measurement in every module
+  $('ga-clear').onclick=()=>{['ga-w','ga-d','edd','scan'].forEach(id=>{const e=$(id); e.value=''; e.dispatchEvent(new Event('input',{bubbles:true}))});
+    document.querySelectorAll('section.module button[id$="-clear"], section.module button#clear').forEach(b=>b.click());
+    document.querySelectorAll('section.module input').forEach(e=>{if(e.type==='radio'||e.type==='date')return;
+      if(e.type==='checkbox'){if(e.checked){e.checked=false;e.dispatchEvent(new Event('change',{bubbles:true}))}return}
+      if(e.value!==''&&!e.disabled){e.value='';e.dispatchEvent(new Event('input',{bubbles:true}))}});
+    if(FUS.fn.dtReset)FUS.fn.dtReset();
+    (dating==='ga'?$('ga-w'):$('edd')).focus()};
   $('clear').onclick=()=>{['bpd','hc','ac','fl','awd-bpd','awd-ofd','awd-fl','efw-g','ga-w','ga-d','edd'].forEach(id=>$(id).value='');update()};
 
   function getGA(){
@@ -2534,6 +2541,8 @@ window.FUS=(function(){
   $('dt-clear').onclick=()=>{['dt-crl','dt-bpd','dt-hc','dt-ac','dt-fl','dt-lmp'].forEach(id=>$(id).value=''); exE.dataset.own=''; exE.value=method==='ivf'?'':T; run()};
   $('cx-edd').addEventListener('input',()=>{calcEddFromResult=false;calc()});
   ['cx-date','cx-w','cx-d'].forEach(id=>$(id).addEventListener('input',calc));
+  // Clear all in the gestational age bar: the due date calculator goes back to its start (no EDD, date to check = today)
+  FUS.fn.dtReset=()=>{$('cx-edd').value='';calcEddFromResult=true;$('cx-date').value=T;$('cx-w').value='';$('cx-d').value='';calc()};
 
   // ---------- estimate ----------
   function estimate(){
@@ -12149,6 +12158,10 @@ input,select,textarea{font-family:var(--font-body)}
   header.top .dating{order:1;flex:1 1 auto;border-top:0;padding-block:0;gap:10px;align-items:center;flex-wrap:nowrap}
   header.top .dating .field>.lbl,header.top .dating #f-ga>label,header.top .dating #f-edd>label,header.top .dating #f-scan>label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   header.top .dating .ga-clear{padding-bottom:0}
+  /* the due date and scan date each carry a visible label beside the box, so the two dates cannot be confused */
+  header.top .dating #f-edd:not([hidden]),header.top .dating #f-scan:not([hidden]){display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+  header.top .dating #f-edd>label,header.top .dating #f-scan>label{position:static;width:auto;height:auto;overflow:visible;clip:auto;margin:0;font-size:12px;line-height:1.2;color:var(--muted);white-space:nowrap}
+  header.top .dating .ga-clear{white-space:nowrap}
   header.top .dating .seg button{white-space:nowrap}
   header.top .ga-readout{margin-left:auto;padding:4px 10px}
   header.top .ga-readout b{font-size:20px}
@@ -12166,6 +12179,10 @@ input,select,textarea{font-family:var(--font-body)}
 }
 @media (min-width:761px) and (max-width:1000px){
   header.top .ga-readout span{display:none}
+  /* due date mode needs more room: the dating row takes its own line under the brand */
+  header.top>.wrap:has(#f-edd:not([hidden])){flex-wrap:wrap}
+  header.top>.wrap:has(#f-edd:not([hidden])) .dating{order:4;flex-basis:100%}
+  header.top>.wrap:has(#f-edd:not([hidden])) .copyall-wrap{margin-left:auto}
   header.top .copyall-btn span{display:none}
   header.top .copyall-btn{padding:7px 10px}
 }
