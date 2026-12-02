@@ -2266,7 +2266,8 @@ window.FUS=(function(){
 
   function setPressed(a,b,on){$(a).setAttribute('aria-pressed',on?'true':'false');$(b).setAttribute('aria-pressed',on?'false':'true')}
   $('mode-ga').onclick=()=>{dating='ga';setPressed('mode-ga','mode-edd',true);$('f-ga').hidden=false;$('f-edd').hidden=true;$('f-scan').hidden=true;update()};
-  $('mode-edd').onclick=()=>{dating='edd';setPressed('mode-ga','mode-edd',false);$('f-ga').hidden=true;$('f-edd').hidden=false;$('f-scan').hidden=false;update()};
+  $('mode-edd').onclick=()=>{dating='edd';setPressed('mode-ga','mode-edd',false);$('f-ga').hidden=true;$('f-edd').hidden=false;$('f-scan').hidden=false;update();if(FUS.fn.topEdd&&$('edd').value)FUS.fn.topEdd($('edd').value)};
+  $('edd').addEventListener('input',()=>{if(FUS.fn.topEdd)FUS.fn.topEdd($('edd').value)});
   // the tab (module view) or the button group (all-modules view) chooses the calculator; its inputs, how-to, formula and notes follow
   const SG={bio:'b',awd:'w',g:'g'};
   const setInput=m=>{input=m;[['bio','in-bio','bio-fields'],['awd','in-awd','awd-fields'],['g','in-g','g-fields']].forEach(([k,b,f])=>{$(b).setAttribute('aria-pressed',k===m?'true':'false');$(f).hidden=k!==m});
@@ -2514,7 +2515,7 @@ window.FUS=(function(){
   const MAXGA=44*7;
 
   // ---------- state ----------
-  let method='crl', std='daya', last=null, calcEddFromResult=true;
+  let method='crl', std='daya', last=null, calcEddFromResult=true, cxFromTop=false;
   const T=todayISO();
   $('dt-exam').value=T; $('cx-date').value=T;
 
@@ -2539,10 +2540,12 @@ window.FUS=(function(){
   document.querySelectorAll('#dating .kd-i').forEach(b=>b.onclick=()=>{const p=$(b.getAttribute('aria-controls')),o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));p.hidden=!o});
   ['dt-exam','dt-crl','dt-bpd','dt-hc','dt-ac','dt-fl','dt-lmp'].forEach(id=>$(id).addEventListener('input',run));
   $('dt-clear').onclick=()=>{['dt-crl','dt-bpd','dt-hc','dt-ac','dt-fl','dt-lmp'].forEach(id=>$(id).value=''); exE.dataset.own=''; exE.value=method==='ivf'?'':T; run()};
-  $('cx-edd').addEventListener('input',()=>{calcEddFromResult=false;calc()});
+  $('cx-edd').addEventListener('input',()=>{calcEddFromResult=false;cxFromTop=false;calc()});
+  // the due date typed in the top bar fills the calculator's EDD; clearing it there clears it here
+  FUS.fn.topEdd=v=>{if(v){$('cx-edd').value=v;calcEddFromResult=false;cxFromTop=true;calc()} else if(cxFromTop){$('cx-edd').value='';calcEddFromResult=true;cxFromTop=false;calc()}};
   ['cx-date','cx-w','cx-d'].forEach(id=>$(id).addEventListener('input',calc));
   // Clear all in the gestational age bar: the due date calculator goes back to its start (no EDD, date to check = today)
-  FUS.fn.dtReset=()=>{$('cx-edd').value='';calcEddFromResult=true;$('cx-date').value=T;$('cx-w').value='';$('cx-d').value='';calc()};
+  FUS.fn.dtReset=()=>{$('cx-edd').value='';calcEddFromResult=true;cxFromTop=false;$('cx-date').value=T;$('cx-w').value='';$('cx-d').value='';calc()};
 
   // ---------- estimate ----------
   function estimate(){
@@ -2685,7 +2688,7 @@ window.FUS=(function(){
   // ---------- due date calculator ----------
   function calc(){
     const e=$('cx-edd').value;
-    $('cx-edd-src').textContent= e ? (calcEddFromResult&&last?'From the dating result. Type to use a different EDD.':'Entered EDD.') : 'Enter an EDD, or date a scan.';
+    $('cx-edd-src').textContent= e ? (cxFromTop?'From the due date in the top bar. Type to use a different EDD.':calcEddFromResult&&last?'From the dating result. Type to use a different EDD.':'Entered EDD.') : 'Enter an EDD, or date a scan.';
     if(!e){$('cx-ga-out').textContent='—';$('cx-date-out').textContent='—';$('cx-today').textContent='';return}
     const eMs=toMs(e), d=$('cx-date').value;
     if(d){const g=280-Math.round((eMs-toMs(d))/DAY); $('cx-ga-out').textContent= g<0?'Before LMP-equivalent date':g>MAXGA?'After 44+0, outside the pregnancy':wd(g)} else $('cx-ga-out').textContent='—';
