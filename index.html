@@ -376,7 +376,7 @@ footer{color:var(--muted);font-size:14px;padding-block:0 32px}
 @media (prefers-reduced-motion:no-preference){.pt{transition:transform .25s ease}}
 
 /* EFW formula choice: buttons wrap onto a second row rather than squeeze */
-section.module .nomo #efw-mod,section.module .nomo #fgr-mod{display:flex;flex-wrap:wrap;width:100%}section.module .nomo #efw-mod button,section.module .nomo #fgr-mod button{flex:1 1 auto;white-space:nowrap;min-width:max-content}
+section.module .nomo #efw-mod,section.module .nomo #fgr-mod,section.module .nomo #tw-mod{display:flex;flex-wrap:wrap;width:100%}section.module .nomo #efw-mod button,section.module .nomo #fgr-mod button,section.module .nomo #tw-mod button{flex:1 1 auto;white-space:nowrap;min-width:max-content}
 
 /* ---------- print and save as PDF: one clean report per module ---------- */
 .print-only{display:none}
@@ -2124,6 +2124,7 @@ section.module .nomo #efw-mod,section.module .nomo #fgr-mod{display:flex;flex-wr
 
         <div class="panel">
           <h3>Measurements</h3>
+          <div class="nomo" data-g="g d f" style="margin:0 0 8px"><span class="lbl">EFW formula</span><div class="seg" role="group" aria-label="EFW formula" id="tw-mod"><button type="button" data-mod="hcacfl" aria-pressed="true">HC, AC, FL</button><button type="button" data-mod="bpdhcacfl" aria-pressed="false">BPD, HC, AC, FL</button><button type="button" data-mod="bpdacfl" aria-pressed="false">BPD, AC, FL</button><button type="button" data-mod="acfl" aria-pressed="false">AC, FL</button><button type="button" data-mod="ig" aria-pressed="false">INTERGROWTH-21st: HC, AC</button></div><p class="hint" style="margin:4px 0 0">Used when the EFW is left blank; an entered EFW is graded on the charts of the formula chosen here. Each formula is graded only on charts built with it: Hadlock HC, AC, FL on Hadlock 1991, Wright 2024 or Ghi 2017; the other Hadlock 1985 formulas on Hadlock 1991; INTERGROWTH-21st on its own standard (22+0 to 40+0 weeks).</p></div>
           <div class="tw-in" id="tw-inputs"></div>
           <details class="tw-more keep-sum" data-g="m">
             <summary>Previous MCA-PSV (serial check)</summary>
@@ -2241,7 +2242,7 @@ section.module .nomo #efw-mod,section.module .nomo #fgr-mod{display:flex;flex-wr
     </div>
   </section>
 </main>
-<footer class="wrap">Calipr, version 79, 3 December 2026. For health professionals. Results support, and do not replace, clinical judgement. Example images courtesy of Prof Asma Khalil. Source links open each paper on the publisher&rsquo;s website.</footer>
+<footer class="wrap">Calipr, version 80, 3 December 2026. For health professionals. Results support, and do not replace, clinical judgement. Example images courtesy of Prof Asma Khalil. Source links open each paper on the publisher&rsquo;s website.</footer>
 
 <script>window.__PUB={"1Roa0jq6rYDtC_P7yeVjtbnrmPGqtwrYg": "https://doi.org/10.7863/jum.1994.13.12.937", "180fpuT4zknbXk6NtzNgCtXaQ-JjkvuIH": "https://doi.org/10.1002/uog.11166", "1hUPeoiep8ghRYvZea2Nvl_yOKAY3Pz3b": "https://pubmed.ncbi.nlm.nih.gov/2677864/", "1-InpLKk9ZTAbHTU15xsyigZQfwJlQsYg": "https://doi.org/10.1056/NEJM198711263172203", "1-J2sNfFe3tSAPrv7N4kmxVYkLRhFM588": "https://doi.org/10.1002/pd.693", "1-WHL5RJRvv6cwFXjnetfkMIRcEFHPxQi": "https://doi.org/10.1002/uog.11169", "1-f2g_kPMhJD_Z-UXFTt6aya1OwvzEn9Y": "https://doi.org/10.1016/j.jogc.2019.04.010", "11Afs7TP6JXNCY1VXdyPsgi6O98gmFGuU": "https://doi.org/10.1002/uog.41", "11AvlSlzgPJJiimeCgOAr-UXdLsrjqb2w": "https://doi.org/10.7863/jum.1985.4.12.667", "12JIaNDK9gGrkiKUOBznfGzsKjx1-o67z": "https://doi.org/10.1002/uog.23616", "12ifrxiZp1MUZMzo0CoVbP1Bpe3w9LArK": "https://doi.org/10.1002/uog.12364", "13Jg_LJoVGAkDBuw4YIz6NLUpUFufpC4C": "https://doi.org/10.1002/pd.827", "13Ug6s3IuCbNTx3cIt5rdGT-vxGegZtGq": "https://doi.org/10.1016/0002-9378(93)90487-4", "13xm1gZW2qQh5LEw080yJUcxyQlGmAFYS": "https://doi.org/10.1542/peds.108.2.e35", "14CXf-jwo8PC5P3ZsUF_1ETb9xBhrJNJY": "https://doi.org/10.7863/jum.1991.10.4.211", "14QPMjidhrXlFxo3NxYrBKV0sdIsWXu7l": "https://doi.org/10.1002/uog.11120", "15LnO2vTy1-rW6jtySYjMqpceJv3PSe-D": "https://doi.org/10.1002/pd.2632", "15jxdYAglPMR_upowggaysQ1MXRe76zM-": "https://doi.org/10.1016/j.ajog.2018.04.039", "15xA09_V1vuKLGH9OGWP0BCMETmxuf_DX": "https://doi.org/10.1002/uog.13228", "164PfLLGoNe3Nnrp7rYQW4mR2HFxUWu0z": "https://doi.org/10.1002/jcu.20537", "16CT1eiJUH-JkOesBeMvPdnKfXNw71TUo": "https://doi.org/10.1002/uog.5315", "16GnAOX7Rv7zFJcN41s2dLSqq4oAbVw5l": "https://doi.org/10.1046/j.1469-0705.1998.12060419.x", "16SWgE0iSGalfZ4vFbpN4Q42xlVUMTC34": "https://doi.org/10.1002/uog.7705", "16dFHsBhgca6D5bXntYImy1fyVHYqFDmA": "https://doi.org/10.7863/jum.1984.3.6.241", "17IB3oUshB-HCxd0jeXimK8IP-o36i4eB": "https://doi.org/10.1002/uog.9047", "17z32KYWYNfH8WeK52C_dkAG_Vd-ApZrA": "https://doi.org/10.1002/uog.15821", "18OXJ61YTjY0mL345_9ot2MRJriSpr_F0": "https://doi.org/10.1002/uog.2757", "18furnSEPI9Bdf5pdNnwQ5t0QHGmlDGI-": "https://doi.org/10.1002/uog.17409", "18o-nuhCYPNqY92N45dacZ7jqA-lTichM": "https://doi.org/10.1111/j.1471-0528.2002.01022.x", "197z03NIkL8Cdy_VvPi0lQP4UrHkuEVl5": "https://doi.org/10.1002/jum.14786", "19RjOZ1fUKAbaTLQicjas0_b2kHvTwmMv": "https://doi.org/10.1046/j.0960-7692.2001.00622.x", "1A8NOpySNEZyI8p_LrDDXECaq_fYHYoX8": "https://doi.org/10.1002/pd.4649", "1BVshoGKOHVYZT2zofgRR3fy1VVqAT3BA": "https://doi.org/10.1002/pd.2280", "1CG2hmjORSyvKcsrnoDLnwVVExzA5AcQv": "https://doi.org/10.7863/ultra.33.6.1065", "1CRNnOyqMKGz5vyUZbVywwbFCYZfU8FKI": "https://doi.org/10.1016/j.ajog.2019.08.049", "1CYfF2WcHIT5cxgBBWz62lQy_ppWdz6LH": "https://doi.org/10.1046/j.1469-0705.2002.00695.x", "1Cbys773oGrkQlmS-HcnE00ND-0vuDx98": "https://doi.org/10.1002/jcu.22084", "1E6PbX3MnepQoJ4bx3kaewyXgTOBODOBs": "https://doi.org/10.1002/jum.16190", "1E7OpKSVOQaCKzuDXZMg47NsiJZAPT7g5": "https://doi.org/10.7863/ultra.34.5.853", "1ElfBjDbYzK7CXpIMPFphzwZOGsE1d3-Q": "https://doi.org/10.1002/uog.13308", "1FAPkTHEj1IjGmglYwlqJexIrWKoRon3z": "https://doi.org/10.1111/j.1471-0528.1975.tb00710.x", "1FUzdfjwA3LI1346nsjTzj9laGtreXtEn": "https://doi.org/10.1002/uog.13391", "1FdWQEyMqoh3oYicfal4IEeW6T4m-mXNj": "https://doi.org/10.1016/j.jogc.2022.05.002", "1Fi-rUvZQ-GfIsTsdDc_JYzOK_Qxitbvi": "https://doi.org/10.1002/uog.20157", "1GG-bozAFVlEM87oMgFlxi6lIoAb6Jt2N": "https://doi.org/10.1046/j.1469-0705.1991.01010012.x", "1HePE-ohEJlwV_rKbwwEqEGoKvq8MUEac": "https://doi.org/10.1002/uog.2606", "1Hi5lSXksRIWy7Vnuew2mrFj5ycvR7p91": "https://doi.org/10.1002/pd.4442", "1JMcFBGcrExQdw-q8gG1gjwjw2c1b6pkR": "https://doi.org/10.1002/uog.22145", "1JqJH7v8j4q1JZtPEsBf9xrxQEQbedZxs": "https://doi.org/10.1016/j.ajog.2004.09.019", "1KAfrrq-GXF5M2K-hdhAOxGGSmjLua8f0": "https://doi.org/10.1148/radiology.203.3.9169682", "1KI9Go3yv92AKyOaKtQdtEw5taFi_9PHn": "https://pubmed.ncbi.nlm.nih.gov/3292975/", "1KS45tU9ra8yn7Ykq1DaRqoIw4dIOAOmu": "https://doi.org/10.1148/radiology.181.1.1887021", "1Klp_jXnaWcxn2L8lQ4tVwAajxqkWVmuo": "https://doi.org/10.1002/jum.16470", "1L4swjj63U09Lso2K6-YqIj-lBtgd538U": "https://doi.org/10.1016/S0140-6736(14)61490-2", "1LY7Jw2pYeuBN26_i-pbE7MVbd59qy6KG": "https://doi.org/10.1002/uog.27514", "1MfqAzWXAojKVzdhFyvRLJF1URTOVkeXk": "https://doi.org/10.1002/uog.23647", "1NAzEKypQiLNfB8v_oHRrhJtfTYvecHeq": "https://doi.org/10.1002/uog.5294", "1NIjXT5ttagoxwSt9IysIoPhvGxjH8QXU": "https://doi.org/10.1002/uog.19034", "1OBZyOS0kXNccO29LFA3pL9KquxDvluYl": "https://doi.org/10.1016/j.ajog.2021.06.079", "1P22k53cGYevUQCySnua3zjFj3Ngynnhg": "https://doi.org/10.1055/s-2007-999987", "1P51hN2T5vjdyTESTJ0i-4AnNVjVrSyQw": "https://doi.org/10.1016/j.ajog.2006.10.891", "1PPI9D2PsRenjFmOqJp4hgSxzs7U4gLoe": "https://doi.org/10.1016/j.ajog.2016.12.176", "1Pf_0pnRXZtFqOyLHUSmHERRXLCXtZbfl": "https://doi.org/10.1097/AOG.0000000000004084", "1QmZDXfcinbDTxAGfVXblISZ5Qf3b2ynf": "https://doi.org/10.1016/S0140-6736(14)61490-2", "1RJEtSI0MkFYn4pGZ40zn5wcHDaT4PoOe": "https://doi.org/10.1002/uog.4088", "1RT2I2bFKRGYPrAVF-UsPEr9LYhc0cH4Y": "https://doi.org/10.1080/14767058.2018.1498837", "1RTvBnb59egejeZQ2f_hyQ9sVTvBy-pUk": "https://doi.org/10.1067/mob.2000.107325", "1R_JR0Z49PsWXvpMO9F2cysKaUWgOyu-n": "https://doi.org/10.1002/pd.3904", "1ReJVQyA_GSj6ksK-5Lm354Ph5_Br4zwh": "https://doi.org/10.3349/ymj.1998.39.3.222", "1RwxxdwZ1ZPs2C-EOIjyLs3Ij7CzeuiOl": "https://doi.org/10.1055/a-0594-2053", "1T2iXKe9ilwK8uQolXfR9kGAUA02GNGek": "https://pubmed.ncbi.nlm.nih.gov/15909464/", "1UaWa9ck3bAePHUqA__FG_jYxJ57AIyjy": "https://doi.org/10.1046/j.1469-0705.2001.00216.x", "1Vn--OD3J9fjfnQEk2S4xBGbisgxWjjNB": "https://doi.org/10.7863/jum.2002.21.12.1387", "1WUPZM_3agHwhMvSAHZpBx6D3DO2pnYah": "https://doi.org/10.1002/uog.5188", "1Wp6lH1KaO4F6YG0LDYaKcFSR4jjHGyLE": "https://doi.org/10.1097/GIM.0b013e3181971ccb", "1WtVcn00AIJDcdHKo2_7FPNCfpeWWYhvJ": "https://doi.org/10.1016/j.ajog.2007.08.031", "1XBgMGljqWm347ItzqpXwCLeX3Xiimnv4": "https://doi.org/10.1002/uog.8853", "1X__tPu86EqOkDJPP3BHqscphiLKHY5Q3": "https://doi.org/10.3389/fgene.2023.1170720", "1Z-U9GKnfd3blxYjr8HOLbbzoYB55UINi": "https://doi.org/10.1080/02841850510021715", "1ZwKCK1m-Dqru1GcKnmLcEXnL56I-oFJF": "https://doi.org/10.7863/jum.2012.31.2.205", "1_AiJZCKXvCFw4T1RC2YLhF6tfAvDLegg": "https://doi.org/10.1002/uog.31", "1aaZowH489UqeDN7oIBxzsTqqEF6zTLVo": "https://doi.org/10.1002/uog.4091", "1ar0OFzfEA14mq_YzdCcjo1Gda5AWTQJ7": "https://doi.org/10.1016/j.jpurol.2014.10.002", "1auTxediiPNKddcts0FxClTyguWXoyvVC": "https://doi.org/10.1002/uog.23127", "1avhg9p0uHXQIEK2HiPFq0Fj52g_2BJDa": "https://doi.org/10.1002/uog.19013", "1bGIS7Nys-087DWcjmuetxwQmUq5Dumyc": "https://doi.org/10.1002/uog.7531", "1bS_Cz2P_dsaSgThgsYnFfhu0BNMuIiJI": "https://doi.org/10.1002/uog.20172", "1bfJefFhofABTT3d3X74CocPXkOfNkJST": "https://doi.org/10.1016/j.jogc.2023.05.018", "1bifaMJNFVXOTa4mZZn65AUNhSuyHI2M7": "https://doi.org/10.1016/j.ajog.2020.10.039", "1bu90FVArCz2F9gJRFmxE-un9GMmRfAS4": "https://doi.org/10.1002/uog.12501", "1cEwnYOlz8Exkz2AiAEjpzLnwycdmzPI2": "https://doi.org/10.1002/uog.21882", "1cNwG4py70IVF3SyAZ9ulU_BG6GiQEHgp": "https://doi.org/10.1002/pd.5410", "1ckDwyUWk1-ddm89y-vLp-jbvFYo61fiS": "https://doi.org/10.1046/j.1469-0705.2000.00244.x", "1d4JwlFcIWYAUke8IVvaRaqjSqLU8QdGM": "https://doi.org/10.1016/j.ajog.2015.09.089", "1dnaxYOJ6tw8uS9FgJcMayonXmSF30UJ2": "https://doi.org/10.1016/j.ajogmf.2023.101072", "1eQvo3gUJHF3-d7xbKpBo9beMlrKLoglk": "https://doi.org/10.1002/pd.137", "1fMXr_WMlpVYUqt_QxfKbCopkHEwLs12z": "https://doi.org/10.1097/AOG.0000000000002046", "1fg1dVZigBbr-451RRX6ozJ9e0v3GvLQ8": "https://doi.org/10.1002/pd.1207", "1gB7fkiR15e8FMVN1YcJy5B4VnyVVsKUG": "https://doi.org/10.1002/uog.24888", "1gjJ-6BycoigEu7jefO3m9j9d6qr9xO8d": "https://doi.org/10.1002/uog.5135", "1hxEhLq6BjuXvrqK9Pepf_0cOpCqz793u": "https://doi.org/10.1016/j.jogc.2024.102694", "1hz3Mp481AqH_MbP7h6hjjzfHwoZt6Pf8": "https://doi.org/10.1002/pd.3834", "1i_HGZbiqEquJPNJkqqa5lxHPkLlb35X8": "https://doi.org/10.1002/jum.15086", "1iv54h5PGdZ2MWGhuHJU6RqYQEm9iCqjB": "https://doi.org/10.2214/ajr.138.4.649", "1k4xEavo0UWv3RGseCHYzhs5Dv21c558d": "https://doi.org/10.1007/s00247-023-05825-0", "1k5VRk6iJXHLTXXRrBtVtUkLC3oJR-csc": "https://doi.org/10.1002/uog.21870", "1kQNMT6zh62oa3YNXJJJOif-Uw5O0p9BX": "https://doi.org/10.7863/ultra.16.02019", "1knK4hKfIKw2RFzESnj781gAoiVLCXoAF": "https://doi.org/10.1002/uog.3853", "1krNEl4dQzjDgJUMpKlSkr3XaOPdIfZTm": "https://doi.org/10.1148/radiology.152.2.6739822", "1lwmc6AhpYxqhBxGRt6R7A3YhNFz4cAov": "https://doi.org/10.1097/01.AOG.0000148848.49752.37", "1lzxkhBfSryxQhkMwfdJCk5bn9XKH88c9": "https://doi.org/10.15557/JoU.2022.0026", "1m-6BaI5qbCEhUOvTFuaiEHkYgwwDEAj0": "https://doi.org/10.1002/jum.14233", "1m6TVd0YnDcng6PXVE_I-yRoAix9GHH11": "https://doi.org/10.1002/uog.7768", "1mH53cmdLzBqzmR2gmKNTbiM0vmTKGH_7": "https://doi.org/10.1002/uog.6436", "1mhRBqlOeocgghC5nVVZeyZOpvdZ3uzgz": "https://doi.org/10.1016/j.jogc.2023.05.022", "1oNnRC-ORTjGqWDNj12Zt3y5ICjJTTUTo": "https://doi.org/10.1080/01443615.2022.2114323", "1q6eUeqvu_vmqEPBq1CR2DuktH-DRxS8I": "https://doi.org/10.1002/uog.13339", "1qFVA5Mi-Kso8SsdCO6Oh3IPvXVEUe0UO": "https://doi.org/10.1515/JPM.2002.077", "1qIncdbSZZZNRAE3bLUe7q1qRQdXTd5WZ": "https://doi.org/10.1002/pd.436", "1qKr-1enoxWSM7Z-EeZvJj2nOcyaGyqh6": "https://doi.org/10.1002/uog.26", "1qeA1snK3vWjaamk3FZjvjobARNBOjpbn": "https://pubmed.ncbi.nlm.nih.gov/3900834/", "1r5I6rflxhwyGi4RFK0TyqHHbDJOE1FR8": "https://doi.org/10.1016/S0002-9378(12)90842-X", "1r_HOxqkxJbvvRKodSzXNxyBQSUvhRxJW": "https://doi.org/10.1002/uog.7718", "1szOp4djinH-3H1pHoxQDisqucI1HlLxc": "https://doi.org/10.1007/s00247-016-3725-5", "1tx3Hj6Lp2z19p-0RB7ZfdWjv5HtRTwoi": "https://doi.org/10.1002/uog.20096", "1uqdye8VOPWr7UuTjfyEg1S1Cau8d0rn8": "https://doi.org/10.1002/uog.19", "1wBMJLyAIoeeNipq4ZO5Fa37q5DT0PVwk": "https://doi.org/10.1046/j.1469-0705.1998.12030175.x", "1wY6CkyUvlM0lNuxSeDCOUcGtAWvAMFZ3": "https://doi.org/10.1002/uog.26106", "1wxMKXgd2vgBk4Qy1k1Kkzd87rIYJAXrK": "https://doi.org/10.1002/uog.20157", "1yND3k9ePWOOBKpekOrAWYpgMJmN3Gzad": "https://doi.org/10.1016/S0029-7844(98)00414-1", "1z977DZ6xMNkmL6DJtBSKobv03_tO7J6d": "https://doi.org/10.1007/s00404-022-06808-6", "1zKvh31BffvZ8SrqKE1deKaC9xhGpNCmL": "https://doi.org/10.1002/uog.15884", "1zMcAilbmXjhX6s-QyfwLQad7Wf8g2sHn": "https://doi.org/10.1056/NEJM200001063420102", "1zZFmy2Exf0QIZY4VHrp6d4saYf7E1JRp": "https://doi.org/10.1002/uog.14720", "1KpMIUE9owo1P6MIjj5xBKtQWVeZx7iQI": "https://doi.org/10.1002/uog.12501", "1QMjYSSC5tFbho67xmwuo_LuHIlMoUFQH": "https://doi.org/10.1002/uog.19034", "1SGSprWTRIijyIjE3dkl1kBqMqjoKcOtI": "https://doi.org/10.1002/uog.13308", "1apHLTD6plhd4N3NCUDnKZ0e7L0PznqQn": "https://doi.org/10.1002/uog.23127", "1rNDqsDEN292lxnwl62ibgzBih-9NQM-h": "https://doi.org/10.1002/uog.20172", "1vQPPw-3GqZKetmbnCjf_OoJ95Xdq8YbU": "https://doi.org/10.1002/uog.23127", "1CwU7sjx3qtCLDNQ2h3vN2c9ZqA5Q0mWN": "https://doi.org/10.1002/uog.19073", "1cotKvfMkxUYrZPg-VV7rWfb69upnbXQK": "https://doi.org/10.1002/uog.19073", "1Jk4vdzn-w57E2lam21CQQIDjAfLnEwEn": "https://doi.org/10.1002/uog.19073", "11rWreOlbNj1NW5EFh4nkztfTCcVFyXuG": "https://doi.org/10.1016/j.ajog.2016.12.176", "17XwgQJzwOWC_FnnrHVqvosdWPq1UlZsH": "https://doi.org/10.1002/uog.4088", "1ZtSzsGKAK3-amYTIuyRhk3L-uIWTQd8A": "https://doi.org/10.1002/uog.4088", "19V1X8VcDolnTkjN3iJN1l5d9Pgei5F80": "https://doi.org/10.1002/uog.4088", "1iFX3HBEuzm_vHbgt7MPm2kQshHvGMCDR": "https://doi.org/10.1002/uog.4088", "1sTq85Pu8D3Vhn7R5KCCA1PJMtu-1cB_K": "https://doi.org/10.1016/0002-9378(85)90298-4", "1xuIJnIbuv6qSyPPPEAp6GT_ua-2C-tol": "https://doi.org/10.2214/AJR.17.19469", "13cMRWnBbPantKyoNZqaBwbuH-Z4jB1mG": "https://doi.org/10.1111/j.1471-0528.1999.tb08212.x", "1kw7K3Dl0y-_csN5k-pQRy1URfz6J289k": "https://doi.org/10.1111/j.1471-0528.1999.tb08213.x", "1jnL5uMZ0Vh8PdLEHf1f2wH3avRuduE0X": "https://doi.org/10.1002/uog.11169", "1ne3CCLpgp1gZBEfzWfmiHw-k5hj8fQJ_": "https://doi.org/10.1002/uog.27514", "17kw1vCf8vCLknpuvhHcYErt3AAPQ8tLq": "https://doi.org/10.1002/uog.6436", "1QIydV6PH5ZgZFyPrR-p9kKNCeX_TakyU": "https://doi.org/10.1002/uog.6436", "1r8nOclbJX3I3lAqJkjS8lkA1eHRSTrE0": "https://doi.org/10.1002/uog.23647", "1_MdNyGOt2BXzCbz75F-gJgldjTVKFhgr": "https://doi.org/10.1002/uog.23127", "1CONkjHadd6RivTNOypRJEGvgugXzeyWI": "https://doi.org/10.1016/j.jogc.2016.09.012", "1pP45XWUfrsZvygWoIrECuzrBQhzKqow8": "https://doi.org/10.1097/00006250-199102000-00012", "1VQWDsR3nwVkZ59--GZiso6Fo7CqrN5Rz": "https://doi.org/10.1002/uog.4026", "1S3a2SRFqD7g03nJsZn9ezGXGVfrmxJBI": "https://doi.org/10.1002/uog.2651", "1337bhTIYmU_q_KhdN02f-RdZXe4JGGk_": "https://doi.org/10.1002/uog.4052", "1na7lL6f4MOR7stfOz-H5tVXp0H09U7_5": "https://doi.org/10.1002/uog.4051", "1fR36fCHJt91TQSBKXiQ9FVFqDUM3WEbu": "https://doi.org/10.1002/uog.11065", "1Op2c8JVCtD3f_hENns7bVMMIVk9Wtdwt": "https://doi.org/10.7863/ultra.32.11.1939", "1xCTogmqa2cnY3bOHLZZPQ1GfbvzRTQib": "https://doi.org/10.1002/uog.14640", "1OROr2xc-5zjkDiakLrTVOsfGmzV5SJ6r": "https://doi.org/10.1002/uog.14640", "1bEgJawRRaU9sTTjHV1zQyKYdmEmfYl6b": "https://doi.org/10.1002/uog.14640", "1SqzYXEQBzLN5p7kCrC0pBRvKISmNYZGp": "https://doi.org/10.1002/uog.14640", "1vfBIvN5nG6EiqJIN6OMi8Xp52EQiCKIe": "https://doi.org/10.1002/uog.22017", "1-gHaFcrHAD26PuR_-g7bUSFiLSiRSpI6": "https://doi.org/10.1002/uog.22017", "13CAE6OiEzcuh3XsyFA5JYPw5xQXby7xC": "https://doi.org/10.1002/uog.21990", "133DTEpOlo9_KJegE_DOjik-QWa2FZ5b3": "https://doi.org/10.1002/uog.21990", "1OlL69yirbBRp9wbaE8XAMsWbzMiz4AE5": "https://doi.org/10.1067/S0002-9378(03)00894-9", "1FpYv3dC9DgiMsVQpv-SoqEiIcm9RK8wc": "https://doi.org/10.7863/ultra.33.4.687", "1THQkuGh7LEVD1TbQ9E1PgANx7EV-scu8": "https://doi.org/10.1016/0002-9378(87)90112-8", "16youJyEsuZs8_lLwoBuFj_hdWLO3XTxV": "https://doi.org/10.1067/mob.2000.105737", "1YSoOrKKe1-bT28OcALMJvpBiRyJhDsLR": "https://doi.org/10.1002/uog.2706", "1AlBsrLuHl6EK3Qy-j_KNT_GEciRsX6iP": "https://doi.org/10.7863/jum.1995.14.6.421", "1q8W9A-sjZI78E3PE_YX1x_VQemcjrCPM": "https://doi.org/10.7863/jum.2001.20.6.613"};</script>
 <script>
@@ -2375,6 +2376,7 @@ window.FUS=(function(){
   // the growth restriction check chooses the same Hadlock formula; choosing one there also sets the EFW to come from biometry
   document.querySelectorAll('#fgr-mod button').forEach(b=>b.onclick=()=>{if(input!=='bio') setInput('bio'); setMod(b.dataset.mod)});
   FUS.fn.efwModName=()=>H85[efwMod].n; FUS.fn.efwModLabel=()=>modLabel(efwMod);
+  FUS.fn.H85=H85; FUS.fn.efwModLabelOf=modLabel; FUS.fn.igEfwZ=igZ; FUS.fn.igEfwLine=igLine;
   document.querySelectorAll('#efw .kd-i').forEach(b=>b.onclick=()=>{const p=$(b.getAttribute('aria-controls')),o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));p.hidden=!o});
   // Clear all in the gestational age bar starts a new scan: it empties the dating and every measurement in every module
   $('ga-clear').onclick=()=>{['ga-w','ga-d','edd','scan'].forEach(id=>{const e=$(id); e.value=''; e.dispatchEvent(new Event('input',{bubbles:true}))});
@@ -10927,6 +10929,8 @@ window.FUS=(function(){
     ebb:{n:'Ebbing 2007',c:'Ebbing C, Rasmussen S, Kiserud T. Middle cerebral artery blood flow velocities and pulsatility index and the cerebroplacental pulsatility ratio: longitudinal reference ranges and terms for serial measurements. Ultrasound Obstet Gynecol 2007;30:287-296.',pdf:'1RJEtSI0MkFYn4pGZ40zn5wcHDaT4PoOe',sup:[['Appendix S1','17XwgQJzwOWC_FnnrHVqvosdWPq1UlZsH'],['Appendix S2','1ZtSzsGKAK3-amYTIuyRhk3L-uIWTQd8A'],['Spreadsheet S1','19V1X8VcDolnTkjN3iJN1l5d9Pgei5F80'],['Spreadsheet S2','1iFX3HBEuzm_vHbgt7MPm2kQshHvGMCDR']]},
     mari:{n:'Mari 2000',c:'Mari G, Deter RL, Carpenter RL, et al. Noninvasive diagnosis by Doppler ultrasonography of fetal anemia due to maternal red-cell alloimmunization. N Engl J Med 2000;342:9-14.',pdf:'1zMcAilbmXjhX6s-QyfwLQad7Wf8g2sHn'},
     s442:{n:'SOGC 442',c:'Kingdom J, Ashwal E, Lausman A, et al. Guideline No. 442: Fetal growth restriction: screening, diagnosis, and management in singleton pregnancies. J Obstet Gynaecol Can 2023;45(10):102154.',pdf:'1mhRBqlOeocgghC5nVVZeyZOpvdZ3uzgz'},
+    h85:{n:'Hadlock 1985',c:'Hadlock FP, Harrist RB, Sharman RS, Deter RL, Park SK. Estimation of fetal weight with the use of head, body, and femur measurements: a prospective study. Am J Obstet Gynecol 1985;151:333-337.',doi:'https://doi.org/10.1016/0002-9378(85)90298-4'},
+    stn:{n:'Stirnemann 2017',c:'Stirnemann J, Villar J, Salomon LJ, et al. International estimated fetal weight standards of the INTERGROWTH-21st Project. Ultrasound Obstet Gynecol 2017;49:478-486.',doi:'https://doi.org/10.1002/uog.17347'},
     h91:{n:'Hadlock 1991',c:'Hadlock FP, Harrist RB, Martinez-Poyer J. In utero analysis of fetal growth: a sonographic weight standard. Radiology 1991;181:129-133.',pdf:'1KS45tU9ra8yn7Ykq1DaRqoIw4dIOAOmu'},
     stk:{n:'Stirrup 2015',c:'Stirrup OT, Khalil A, D\u2019Antonio F, Thilaganathan B; Southwest Thames Obstetric Research Collaborative (STORK). Fetal growth reference ranges in twin pregnancy: analysis of the Southwest Thames Obstetric Research Collaborative (STORK) multiple pregnancy cohort. Ultrasound Obstet Gynecol 2015;45(3):301-307.',pdf:'1xCTogmqa2cnY3bOHLZZPQ1GfbvzRTQib',sup:[['Appendix S1','1OROr2xc-5zjkDiakLrTVOsfGmzV5SJ6r'],['Appendix S2','1bEgJawRRaU9sTTjHV1zQyKYdmEmfYl6b'],['Tables S1-S2','1SqzYXEQBzLN5p7kCrC0pBRvKISmNYZGp']]},
     h84:{n:'Hadlock 1984',c:'Hadlock FP, Deter RL, Harrist RB, Park SK. Estimating fetal age: computer-assisted analysis of multiple fetal growth parameters. Radiology 1984;152:497-501.',pdf:'1krNEl4dQzjDgJUMpKlSkr3XaOPdIfZTm'},
@@ -10969,7 +10973,7 @@ window.FUS=(function(){
   const PSV={mari:{name:'Mari 2000',lo:18,hi:40,med:g=>Math.exp(2.31+0.046*g)},kla:{name:'Klaritsch 2009',lo:15,hi:37,med:g=>Math.pow(klM(g),1/0.65)}};
 
   // ---------- state ----------
-  let chor='mc', pick='BPD', stdBio='stk', stdEfw='h91', fstd='h', poly='sogc';
+  let chor='mc', pick='BPD', stdBio='stk', stdEfw='h91', fstd='h', poly='sogc', twMod='hcacfl';
   const MS=['BPD','HC','AC','FL','EFW'];
   const CH={ // growth charts per measurement
     stk:{name:'Stirrup 2015',ms:['BPD','HC','AC','FL']},
@@ -10977,8 +10981,14 @@ window.FUS=(function(){
     ghic:{name:'Ghi 2017 customised',ms:['BPD','HC','AC','FL']},
     h84:{name:'Hadlock 1984 (singletons)',ms:['BPD','HC','AC','FL']},
     h91:{name:'Hadlock 1991 (singletons)',ms:['EFW']},
-    wri:{name:'Wright 2024',ms:['EFW']}};
-  const chartsFor=m=>m==='EFW'?['h91','wri','ghi']:['stk','ghi','ghic','h84'];
+    wri:{name:'Wright 2024',ms:['EFW']},
+    ig:{name:'INTERGROWTH-21st (singletons)',ms:['EFW']}};
+  // the EFW chart goes with the formula: Wright 2024 and Ghi 2017 built their EFW from Hadlock HC, AC, FL (Wright 2024, p. 182; Ghi 2017, p. 514.e2),
+  // so the other Hadlock 1985 formulas are graded on Hadlock 1991 only, and the INTERGROWTH-21st formula on its own standard (Stirnemann 2017)
+  const efwCharts=()=>twMod==='hcacfl'?['h91','wri','ghi']:twMod==='ig'?['ig']:['h91'];
+  const chartsFor=m=>m==='EFW'?efwCharts():['stk','ghi','ghic','h84'];
+  const twEfw=o=>{const M=FUS.fn.H85[twMod],v=M.f((o.bpd||0)/10,(o.hc||0)/10,(o.ac||0)/10,(o.fl||0)/10);return M.ig?Math.exp(v):Math.pow(10,v)};
+  const twNeed=()=>FUS.fn.H85[twMod].need, twLabel=()=>FUS.fn.efwModLabelOf(twMod);
 
   // ---------- inputs ----------
   const ROWS=[
@@ -11094,12 +11104,13 @@ window.FUS=(function(){
       RES,
       'Exclude triangular spur artefacts, which falsely lengthen the shaft (ISUOG 2022).',
       'Ghi 2017, p. 514.e2; Hadlock 1984, Figure 1, p. 498; ISUOG 2022, p. 844; Stirrup 2015, p. 302.'),
-    efw:H(null,{h91:'Leave blank to calculate from HC, AC and FL (Hadlock); Hadlock 1991 built its weight standard from BPD, HC, AC and FL together.',
+    efw:H(null,{h91:'Leave blank to calculate it with the formula chosen above; Hadlock 1991 built its weight standard from BPD, HC, AC and FL together.',
+        ig:'Leave blank to calculate it with the INTERGROWTH-21st formula (HC and AC); graded on the INTERGROWTH-21st EFW standard (Stirnemann 2017).',
         wri:'Leave blank to calculate from HC, AC and FL; Wright 2024 used the Hadlock HC, AC and FL formula for its twin charts.',
         ghi:'Leave blank to calculate from HC, AC and FL; Ghi 2017 used the Hadlock III formula (HC, AC and FL).'},
       'No separate plane: the EFW comes from the HC, AC and FL of the same twin.',
       'Label the twins consistently at every scan, so that each EFW is matched to the same twin (ISUOG 2016).',
-      'Left blank, the EFW is calculated here from HC, AC and FL with the Hadlock formula, as used by Wright 2024 and Ghi 2017. ISUOG 2016: a combination of head, abdomen and femur performs best in twins. Hadlock 1991 estimated weights from BPD, HC, AC and FL in combination.',
+      'Left blank, the EFW is calculated here with the formula chosen under Measurements; Hadlock HC, AC and FL is the formula used by Wright 2024 and Ghi 2017. ISUOG 2016: a combination of head, abdomen and femur performs best in twins. Hadlock 1991 estimated weights from BPD, HC, AC and FL in combination.',
       RES+' The two EFWs give the discordance, (larger − smaller) × 100 / larger, at every scan from 20 weeks (ISUOG 2016). EFW of one twin below the 3rd centile alone defines selective FGR (Khalil 2019).',
       'EFW by ultrasound is less accurate in twins than in singletons (ISUOG 2016). Hadlock 1991 is a singleton standard; twins grow less than singletons in the third trimester, more so in monochorionic twins (ISUOG 2016; Wright 2024). Ghi 2017 prints no 3rd centile.',
       'ISUOG 2016, p. 249, 250 and 253; Wright 2024, p. 181-182; Ghi 2017, p. 514.e2, Supplemental Table 9, p. 514.e17; Hadlock 1991, p. 130; Khalil 2019, p. 47.'),
@@ -11221,9 +11232,9 @@ window.FUS=(function(){
     ['crit','dvi','hyd','dem'].forEach(k=>o[k]=$(iid(t,k)).checked);
     const ew=pnum(t,'efw');
     if(ew!=null){o.efw=ew;o.efwSrc='entered'}
-    else if(o.hc&&o.ac&&o.fl){o.efw=efwHadlock(o.hc,o.ac,o.fl);o.efwSrc='Hadlock HC, AC, FL'}
+    else if(twNeed().every(k=>o[k])){o.efw=twEfw(o);o.efwSrc=twLabel()}
     else {o.efw=null;o.efwSrc=null}
-    $(iid(t,'efw')).placeholder=o.efwSrc==='Hadlock HC, AC, FL'?String(Math.round(o.efw)):'auto';
+    $(iid(t,'efw')).placeholder=(o.efwSrc&&o.efwSrc!=='entered')?String(Math.round(o.efw)):'auto';
     const pw=$(iid(t,'pw')).value,pd=$(iid(t,'pd')).value;
     o.pga=(pw!==''&&Number.isInteger(+pw)&&(pd===''||(Number.isInteger(+pd)&&+pd>=0&&+pd<=6)))?(+pw+(pd===''?0:+pd)/7):null;
     o.M={BPD:o.bpd,HC:o.hc,AC:o.ac,FL:o.fl,EFW:o.efw};
@@ -11259,6 +11270,7 @@ window.FUS=(function(){
   // returns {na} or {cont:true,c,z} or {cont:false,i(lower line index, -1 below, 4 above),txt}
   function assess(std,m,g,x,sex,par){
     if(g==null) return {na:'Enter gestational age'};
+    if(std==='ig'){if(g<22-1e-9||g>40+1e-9)return {na:'INTERGROWTH-21st covers 22+0 to 40+0.'};const z=FUS.fn.igEfwZ(x,g);return {cont:true,z,c:100*phi(z)}}
     if(std==='h91'){if(g<10||g>41+1e-9)return {na:'Hadlock 1991 covers 10+0 to 41+0.'};const z=h91z(x/h91med(g));return {cont:true,z,c:100*phi(z)}}
     if(std==='h84'){if(g<12||g>40)return {na:'Hadlock 1984 covers 12+0 to 40+0.'};const z=(x-H84.mean[m](g))/H84.sd[m];return {cont:true,z,c:100*phi(z)}}
     if(std==='stk'){if(g<14-EPS||g>38+EPS)return {na:'Stirrup 2015 covers 14+0 to 38+0.'};const q=stkMS(m,chor,g),z=(x-q.m)/q.s;return {cont:true,z,c:100*phi(z)}}
@@ -11273,13 +11285,14 @@ window.FUS=(function(){
     return {na:'Not available'};
   }
   function linesOf(std,m,g,sex,par){
+    if(std==='ig')return [3,10,50,90,97].map(p=>({p,v:FUS.fn.igEfwLine(g,p)}));
     if(std==='h91')return [3,10,50,90,97].map(p=>({p,v:h91med(g)*H91F[p]}));
     if(std==='h84')return [3,10,50,90,97].map(p=>({p,v:H84.mean[m](g)+ZP[p]*H84.sd[m]}));
     if(std==='wri')return [3,10,50,90,97].map(p=>({p,v:wrLine(chor,g,p)}));
     if(std==='stk'){const q=stkMS(m,chor,g);return [5,10,50,90,95].map(p=>({p,v:q.m+ZP[p]*q.s}))}
     const sh=std==='ghic'?ghiShift(m,chor,sex,par):0;return GC.map((p,i)=>({p,v:ghiVal(m,chor,g,i)+sh}));
   }
-  const rangeOf=std=>std==='stk'?[14,38]:std==='h91'?[10,41]:std==='h84'?[12,40]:std==='wri'?[WR[chor].lo,WR[chor].hi]:[16,36];
+  const rangeOf=std=>std==='stk'?[14,38]:std==='ig'?[22,40]:std==='h91'?[10,41]:std==='h84'?[12,40]:std==='wri'?[WR[chor].lo,WR[chor].hi]:[16,36];
   const resHtml=a=>a.na?'<span class="derived">'+a.na+'</span>':a.cont?'<span class="status sm '+cCls(a.z)+'">'+cTxt(a.c,a.z)+'</span>':'<span class="status sm '+a.cls+'">'+a.txt+'</span>';
   const resPlain=a=>a.na?'n/a':a.cont?cPlain(a.c,a.z)+' centile':a.txt;
 
@@ -11291,6 +11304,9 @@ window.FUS=(function(){
   // ---------- run ----------
   let last=null;
   function run(){
+    {const ok=efwCharts(); if(!ok.includes(stdEfw)) stdEfw=ok[0];
+     document.querySelectorAll('#tw-mod button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mod===twMod)));
+     const nb=twNeed().includes('bpd'), br=$(iid('a','bpd')); if(br){const row=br.closest('.tw-row'); row.dataset.g=nb?'g d f':'g'; const hw=row.nextElementSibling; if(hw&&hw.classList.contains('tw-hw')) hw.dataset.g=nb?'g d f':'g';}}
     twOneUpd();
     BAD=[]; const g=headerGA(), A=read('a'), B=read('b'), par=parents(), TW={a:A,b:B}; readPs(true);
     document.querySelectorAll('#tw-inputs .tw-mc, #tw-prev').forEach(e=>e.hidden=chor!=='mc');
@@ -11304,7 +11320,7 @@ window.FUS=(function(){
 
     // growth: the measurement in focus first (card), the other entered measurements below (Also entered)
     const stdOf=m=>m==='EFW'?stdEfw:stdBio;
-    const calcM=(m,t)=>m==='EFW'&&TW[t].efwSrc==='Hadlock HC, AC, FL';
+    const calcM=(m,t)=>m==='EFW'&&!!TW[t].efwSrc&&TW[t].efwSrc!=='entered';
     let rows='', card='';
     MS.forEach(m=>{const std=stdOf(m), R={};
       T2.forEach(t=>{const o=TW[t],x=o.M[m];if(x==null)return;
@@ -11319,7 +11335,7 @@ window.FUS=(function(){
           T2.filter(t=>R[t]).map(t=>'<div class="rc-row"><span class="tw-t">'+TN[t]+'</span><b>'+R[t].sx+u+'</b>'+(calcM(m,t)?'<span class="derived">(calc.)</span>':'')+resHtml(R[t].a)+'</div>').join('');
         return}
       rows+='<tr data-m="'+m+'"><td>'+m+(m==='EFW'&&(calcM(m,'a')||calcM(m,'b'))?' <span class="derived">(calc.)</span>':'')+' <span class="derived">'+CH[std].name+'</span></td><td>'+cell('a')+'</td><td>'+cell('b')+'</td></tr>'});
-    $('tw-card').innerHTML=card||'<p class="derived" style="margin:0">'+(pick==='EFW'?'Enter the EFW of either twin, or HC, AC and FL to calculate it, to see its centile.':'Enter the '+pick+' of either twin to see its centile.')+'</p>';
+    $('tw-card').innerHTML=card||'<p class="derived" style="margin:0">'+(pick==='EFW'?'Enter the EFW of either twin, or '+twNeed().map(k=>k.toUpperCase()).join(', ').replace(/, (?=[^,]*$)/,' and ')+' to calculate it ('+twLabel()+'), to see its centile.':'Enter the '+pick+' of either twin to see its centile.')+'</p>';
     $('tw-table').innerHTML=rows?'<thead><tr><th>Measurement</th><th>Twin A</th><th>Twin B</th></tr></thead><tbody>'+rows+'</tbody>':'';
     $('tw-also').hidden=!rows;
     // chart choice
@@ -11339,6 +11355,8 @@ window.FUS=(function(){
     if(cur==='stk')note='Stirrup 2015, '+(chor==='mc'?'monochorionic diamniotic':'dichorionic diamniotic')+' twins: reference ranges from an unselected cohort that included complicated pregnancies.';
     if(cur==='wri')note='Wright 2024, '+(chor==='mc'?'monochorionic':'dichorionic')+' twins. EFW must be Hadlock HC, AC, FL.';
     if(cur==='h91'||cur==='h84')note='Singleton chart.';
+    if(cur==='ig')note='Singleton standard, 22+0 to 40+0 weeks (Stirnemann 2017). The only chart for the INTERGROWTH-21st formula.';
+    if(pick==='EFW'&&twMod!=='hcacfl'&&twMod!=='ig')note+=' Wright 2024 and Ghi 2017 built their EFW from Hadlock HC, AC, FL, so with this formula only Hadlock 1991 is offered.';
     $('tw-std-note').textContent=note;
     drawChart(g,cur,pick,A,B,par);
     $('tw-warn').hidden=true;
@@ -11346,7 +11364,7 @@ window.FUS=(function(){
     // discordance
     let disc=null, small=null;
     if(A.efw&&B.efw){const L=Math.max(A.efw,B.efw),S=Math.min(A.efw,B.efw);disc=(L-S)*100/L;small=A.efw<B.efw?'a':B.efw<A.efw?'b':null}
-    if(disc==null)$('tw-disc').innerHTML='<p class="hint">Enter EFW (or HC, AC and FL) for both twins.</p>';
+    if(disc==null)$('tw-disc').innerHTML='<p class="hint">Enter EFW (or '+twNeed().map(k=>k.toUpperCase()).join(', ').replace(/, (?=[^,]*$)/,' and ')+') for both twins.</p>';
     else{const cls=disc>=25-EPS?'crit':disc>20+EPS?'low':'ok', dTx=fmtN(disc,1,[[20,1],[25,-1]]);
       const notes=[];
       notes.push('&ge; 25%: contributory criterion for selective FGR (Khalil 2019); referral to a tertiary fetal medicine centre (ISUOG 2016).');
@@ -11357,9 +11375,11 @@ window.FUS=(function(){
       out.push('EFW discordance '+dTx+'%'+(small?' ('+TN[small]+' smaller)':''))}
 
     // selective FGR
-    $('tw-sfgr-prompt').hidden=A.efw!=null||B.efw!=null;
-    if(!$('tw-fstd').firstChild){$('tw-fstd').innerHTML=[['h','Hadlock (singletons)'],['wri','Wright 2024'],['ghi','Ghi 2017']].map(a=>'<button type="button" data-s="'+a[0]+'">'+a[1]+'</button>').join('');
-      $('tw-fstd').querySelectorAll('button').forEach(b=>b.onclick=()=>{fstd=b.dataset.s;run()})}
+    $('tw-sfgr-prompt').hidden=A.efw!=null||B.efw!=null; $('tw-sfgr-prompt').textContent='Enter EFW (or '+twNeed().map(k=>k.toUpperCase()).join(', ').replace(/, (?=[^,]*$)/,' and ')+') for both twins.';
+    {const fo=twMod==='hcacfl'?[['h','Hadlock (singletons)'],['wri','Wright 2024'],['ghi','Ghi 2017']]:twMod==='ig'?[['ig','INTERGROWTH-21st (singletons)']]:[['h','Hadlock (singletons)']];
+      if(!fo.some(a=>a[0]===fstd)) fstd=fo[0][0];
+      if($('tw-fstd').dataset.k!==fo.map(a=>a[0]).join()){$('tw-fstd').dataset.k=fo.map(a=>a[0]).join(); $('tw-fstd').innerHTML=fo.map(a=>'<button type="button" data-s="'+a[0]+'">'+a[1]+'</button>').join('');
+      $('tw-fstd').querySelectorAll('button').forEach(b=>b.onclick=()=>{fstd=b.dataset.s;run()})}}
     $('tw-fstd').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===fstd)));
     const efwStd=fstd==='h'?'h91':fstd, acStd=fstd==='ghi'?'ghi':'h84';
     const below=(std,m,t,p)=>{const o=TW[t],x=o.M[m];if(x==null)return {v:null,why:'no '+m};const a=assess(std,m,g,x,o.sex,par);if(a.na)return {v:null,why:a.na.replace(/\.$/,'')};
@@ -11576,7 +11596,7 @@ window.FUS=(function(){
   $('tw-how').innerHTML=[
     ['Date','','Date by the larger crown-rump length at 11+0 to 13+6 weeks (CRL 45 to 84 mm); after 14 weeks, by the larger head circumference (ISUOG 2016, p. 248; SOGC 2023, Rec 1). IVF: date by oocyte retrieval or embryo age (ISUOG 2016); conception date (SOGC 2022, Rec 2).'],
     ['Chor.','','At 11+0 to 13+6 weeks: lambda sign (chorion between the membrane layers) means dichorionic; T sign (thin membrane, no chorion) means monochorionic. An "empty" lambda sign can occur in monochorionic twins. Keep an image. If unsure, manage as monochorionic (SOGC 2023, p. 591 and Fig. 2, p. 593; ISUOG 2016, p. 248).'],
-    ['EFW','g d f','Hadlock HC, AC and FL (SOGC 442, Recommendation 8), as used by Wright 2024 (p. 182) and Ghi 2017 (p. 514.e2). Discordance = (larger &minus; smaller) &times; 100 / larger, at every scan from 20 weeks (ISUOG 2016, p. 250, 253).'],
+    ['EFW','g d f','Hadlock HC, AC and FL by default (SOGC 442, Recommendation 8), as used by Wright 2024 (p. 182) and Ghi 2017 (p. 514.e2); the other Hadlock 1985 formulas or the INTERGROWTH-21st formula can be chosen, each graded only on its own chart. Discordance = (larger &minus; smaller) &times; 100 / larger, at every scan from 20 weeks (ISUOG 2016, p. 250, 253).'],
     ['MC','','Monochorionic: every 2 weeks from 16 weeks: biometry, DVP in both sacs, bladders, UA-PI and MCA-PSV (SOGC 2023, Rec 7 and 8). ISUOG 2016 starts UA-PI and MCA-PSV at 20 weeks.'],
     ['DC','g d f','Dichorionic: growth every 3 to 4 weeks from about 24 weeks (SOGC 2022, Rec 5); every 4 weeks after the anomaly scan (ISUOG 2016, p. 249).'],
     ['DVP','t','Deepest vertical pocket in each sac, in cm.'],
@@ -11584,10 +11604,11 @@ window.FUS=(function(){
   ].map(a=>'<div'+(a[1]?' data-g="'+a[1]+'"':'')+'><b class="tag">'+a[0]+'</b><p>'+a[2]+'</p></div>').join('')+'<p class="cite" style="margin-top:10px"><a href="'+D(REF.isuog.pdf)+'" target="_blank" rel="noopener">ISUOG 2016</a> &middot; <a href="'+D(REF.s440.pdf)+'" target="_blank" rel="noopener">SOGC 2023</a> &middot; <a href="'+D(REF.s428.pdf)+'" target="_blank" rel="noopener">SOGC 2022</a></p>';
   const twF=(t,b,c,g,std)=>'<div data-g="'+g+'"'+(std?' class="tw-fg" data-std="'+std+'"':'')+'><p class="lbl" style="margin:10px 0 4px">'+t+'</p><div class="formula" style="white-space:normal">'+b+'</div><p class="cite" style="margin:4px 0 10px">'+c+'</p></div>';
   $('tw-formula').innerHTML=
-    twF('EFW when left blank (Hadlock HC, AC, FL)',
-      '<b>Source.</b> The Hadlock HC, AC and FL formula, with the coefficients as printed in SOGC 442 (Recommendation 8); the EFW used by Wright 2024 (p. 182) and Ghi 2017 (p. 514.e2).<br>'+
-      '<b>How it is calculated.</b> When the EFW field is blank and HC, AC and FL are entered, EFW is calculated here: log<sub>10</sub> EFW = 1.326 &minus; 0.00326&middot;AC&middot;FL + 0.0107&middot;HC + 0.0438&middot;AC + 0.158&middot;FL, with measurements in cm (entered in mm). The table marks it &ldquo;(calc.)&rdquo;. An entered EFW is used as entered.',
-      'SOGC 442, Recommendation 8; Wright 2024, p. 182; Ghi 2017, p. 514.e2.','g d f','calc')+
+    twF('EFW when left blank (the formula chosen under Measurements)',
+      '<b>Source.</b> Hadlock 1985, Table II (p. 334), the four equations; HC, AC and FL is the formula in SOGC 442 (Recommendation 8) and the EFW used by Wright 2024 (p. 182) and Ghi 2017 (p. 514.e2). INTERGROWTH-21st: Stirnemann 2017 (p. 482).<br>'+
+      '<b>How it is calculated.</b> When the EFW field is blank and the measurements of the chosen formula are entered, EFW is calculated here, measurements in cm (entered in mm):<br>HC, AC, FL: log<sub>10</sub> EFW = 1.326 &minus; 0.00326&middot;AC&middot;FL + 0.0107&middot;HC + 0.0438&middot;AC + 0.158&middot;FL<br>BPD, HC, AC, FL: log<sub>10</sub> EFW = 1.3596 &minus; 0.00386&middot;AC&middot;FL + 0.0064&middot;HC + 0.00061&middot;BPD&middot;AC + 0.0424&middot;AC + 0.174&middot;FL<br>BPD, AC, FL: log<sub>10</sub> EFW = 1.335 &minus; 0.0034&middot;AC&middot;FL + 0.0316&middot;BPD + 0.0457&middot;AC + 0.1623&middot;FL<br>AC, FL: log<sub>10</sub> EFW = 1.304 + 0.05281&middot;AC + 0.1938&middot;FL &minus; 0.004&middot;AC&middot;FL<br>INTERGROWTH-21st: log EFW = 5.084820 &minus; 54.06633&middot;(AC/100)&sup3; &minus; 95.80076&middot;(AC/100)&sup3;&middot;log(AC/100) + 3.136370&middot;(HC/100), natural logarithm.<br>The table marks a calculated EFW &ldquo;(calc.)&rdquo;. An entered EFW is used as entered.<br>'+
+      '<b>Which chart.</b> Each formula is graded only on charts built with it. Wright 2024 and Ghi 2017 built their EFW from Hadlock HC, AC, FL, so they are offered only with that formula; the other Hadlock formulas are graded on Hadlock 1991, and the INTERGROWTH-21st formula on the INTERGROWTH-21st EFW standard (Stirnemann 2017, Table 2, p. 483; 22+0 to 40+0 weeks). The same applies to the chart for selective FGR centiles.',
+      'Hadlock 1985, Table II, p. 334; SOGC 442, Recommendation 8; Wright 2024, p. 182; Ghi 2017, p. 514.e2; Stirnemann 2017, p. 482-483.','g d f','calc')+
     twF('Hadlock 1991 (EFW, singletons)',
       '<b>Source.</b> Median EFW by gestational age (p. 131) and the centile lines of Table 1 (p. 130), from singletons scanned between 10 and 41 weeks.<br>'+
       '<b>How the lines are calculated.</b> Median: ln EFW = 0.578 + 0.332&middot;GA &minus; 0.00354&middot;GA&sup2; (GA in weeks, days as a fraction). The 3rd, 10th, 90th and 97th lines are the median &times; 0.75, 0.83, 1.17 and 1.25, which reproduce every row of Table 1 within 2 g. The exact centile is read between the printed lines, so a weight on a printed line reads as that centile. 10+0 to 41+0 weeks.<br>'+
@@ -11630,7 +11651,7 @@ window.FUS=(function(){
       'Hadlock 1984, Table III and footnote, p. 500.','g f','h84')+
     twF('EFW discordance',
       '<b>Source.</b> ISUOG 2016 (p. 253) and SOGC 2023 (p. 599).<br>'+
-      '<b>How it is calculated.</b> Discordance (%) = (larger &minus; smaller) &times; 100 / larger, from the EFW of each twin (entered, or calculated from Hadlock HC, AC, FL). The twin with the lower EFW is the smaller twin.<br>'+
+      '<b>How it is calculated.</b> Discordance (%) = (larger &minus; smaller) &times; 100 / larger, from the EFW of each twin (entered, or calculated with the formula chosen under Measurements). The twin with the lower EFW is the smaller twin.<br>'+
       '<b>Not used.</b> The SOGC 2022 form, printed without brackets or &times; 100.',
       'ISUOG 2016, p. 253; SOGC 2023, p. 599.','d f')+
     twF('Selective FGR criteria',
@@ -11687,7 +11708,7 @@ window.FUS=(function(){
     ['m x','<b>Klaritsch 2009.</b> 50 uncomplicated monochorionic diamniotic pairs (100 fetuses, 824 measurements), Leuven, every 2 weeks from 15 weeks. The Appendix S1 equations reproduce Tables 2 and 3 within 0.01 cm/s. From 18 to 37 weeks the medians match singleton medians; before 18 weeks they are higher, so singleton 1.5 MoM may over-call anaemia. The serial range uses the previous measurement of the same twin (Spreadsheet S1); the authors suggest repeating a high value in 3 to 4 days rather than acting on one measurement (p. 153).'],
     ['g f','Ghi 2017 weekly values are interpolated linearly by day; no result after 36+0.']
   ].map(s=>'<li'+(s[0]?' data-g="'+s[0]+'"':'')+'>'+s[1]+'</li>').join('');
-  $('tw-refs').innerHTML=['kh19','kh20','tol','s440','s428','isuog','s442','stk','wri','nic','ghi','kla','mari','ebb','h91','h84','ach','isg22'].map(k=>'<li>'+REF[k].c+' <a href="'+D(REF[k].pdf)+'" target="_blank" rel="noopener">Article</a>'+(REF[k].sup||[]).map(x=>' &middot; <a href="'+D(x[1])+'" target="_blank" rel="noopener">'+x[0]+'</a>').join('')+'</li>').join('');
+  $('tw-refs').innerHTML=['kh19','kh20','tol','s440','s428','isuog','s442','stk','wri','nic','ghi','kla','mari','ebb','h91','h85','stn','h84','ach','isg22'].map(k=>'<li>'+REF[k].c+' <a href="'+(REF[k].doi||D(REF[k].pdf))+'" target="_blank" rel="noopener">Article</a>'+(REF[k].sup||[]).map(x=>' &middot; <a href="'+D(x[1])+'" target="_blank" rel="noopener">'+x[0]+'</a>').join('')+'</li>').join('');
 
   // ---------- wiring ----------
   const touched=()=>run();
@@ -11695,6 +11716,7 @@ window.FUS=(function(){
   $('tw-clear').onclick=()=>{PS.clear();document.querySelectorAll('#tw-inputs input, #tw-prev input').forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value=''});document.querySelectorAll('#tw-inputs select').forEach(e=>e.value='');run()};
   document.querySelectorAll('#tw-chor button').forEach(b=>b.onclick=()=>{chor=b.dataset.c;document.querySelectorAll('#tw-chor button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));run()});
   document.querySelectorAll('#tw-poly button').forEach(b=>b.onclick=()=>{poly=b.dataset.p;run()});
+  document.querySelectorAll('#tw-mod button').forEach(b=>b.onclick=()=>{twMod=b.dataset.mod;run()});
   $('tw-copy').onclick=()=>{if(last)copy(last,'tw-copied')};
   // a row of the Also entered table moves the card and chart to that measurement (on mousedown too, before a change event rebuilds the rows)
   const rowPick=e=>{const tr=e.target.closest('tr[data-m]');if(tr&&pick!==tr.dataset.m){pick=tr.dataset.m;run()}};
