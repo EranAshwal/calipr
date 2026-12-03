@@ -936,7 +936,9 @@ footer{color:var(--muted);font-size:14px;padding-block:0 32px}
           <h3>This scan</h3>
           <div class="stack">
             <div>
-              <div class="kd-m"><div class="kd-row one"><div class="kd-lab"><label for="fgr-HC">HC <span class="unit">mm</span></label></div><input id="fgr-HC" type="number" inputmode="decimal" step="0.1" min="0"></div></div>
+              <div class="nomo" style="margin-top:0"><span class="lbl">EFW formula, Hadlock 1985</span><div class="seg" role="group" aria-label="Hadlock formula for the EFW" id="fgr-mod"><button type="button" data-mod="hcacfl" aria-pressed="true">HC, AC, FL</button><button type="button" data-mod="bpdhcacfl" aria-pressed="false">BPD, HC, AC, FL</button><button type="button" data-mod="bpdacfl" aria-pressed="false">BPD, AC, FL</button><button type="button" data-mod="acfl" aria-pressed="false">AC, FL</button></div><p class="hint" style="margin:4px 0 0">The same choice as in Estimated fetal weight; changing it here changes it there.</p></div>
+              <div class="kd-m" id="fgr-row-bpd" hidden><div class="kd-row one"><div class="kd-lab"><label for="fgr-BPD">BPD <span class="unit">mm</span></label></div><input id="fgr-BPD" type="number" inputmode="decimal" step="0.1" min="0"></div></div>
+              <div class="kd-m" id="fgr-row-hc"><div class="kd-row one"><div class="kd-lab"><label for="fgr-HC">HC <span class="unit">mm</span></label></div><input id="fgr-HC" type="number" inputmode="decimal" step="0.1" min="0"></div></div>
               <div class="kd-m"><div class="kd-row one"><div class="kd-lab"><label for="fgr-AC">AC <span class="unit">mm</span></label></div><input id="fgr-AC" type="number" inputmode="decimal" step="0.1" min="0"></div></div>
               <div class="kd-m"><div class="kd-row one"><div class="kd-lab"><label for="fgr-FL">FL <span class="unit">mm</span></label></div><input id="fgr-FL" type="number" inputmode="decimal" step="0.1" min="0"></div><p class="kd-one" id="fgr-efw-line">EFW (Hadlock HC, AC, FL) is calculated in Estimated fetal weight.</p></div>
               <div class="kd-m"><div class="kd-row one"><div class="kd-lab"><label for="fgr-UA">UA-PI</label></div><input id="fgr-UA" type="number" inputmode="decimal" step="0.01"></div></div>
@@ -2278,10 +2280,14 @@ window.FUS=(function(){
   $('in-awd').onclick=()=>setInput('awd');
   $('in-g').onclick=()=>setInput('g');
   ['ga-w','ga-d','edd','scan','bpd','hc','ac','fl','awd-bpd','awd-ofd','awd-fl','efw-g'].forEach(id=>$(id).addEventListener('input',()=>{update()}));
-  const setMod=k=>{efwMod=k; document.querySelectorAll('#efw-mod button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mod===k)));
+  const setMod=k=>{efwMod=k; document.querySelectorAll('#efw-mod button, #fgr-mod button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mod===k)));
+    {const fb=$('fgr-row-bpd'),fh=$('fgr-row-hc'); if(fb) fb.hidden=!H85[k].need.includes('bpd'); if(fh) fh.hidden=!H85[k].need.includes('hc');}
     $('efw-row-bpd').hidden=!H85[k].need.includes('bpd'); $('efw-row-hc').hidden=false; $('efw-row-hc').firstElementChild.hidden=!H85[k].need.includes('hc');
     $('efw-calc-lbl').textContent='EFW (Hadlock '+H85[k].n+')'; update()};
   document.querySelectorAll('#efw-mod button').forEach(b=>b.onclick=()=>setMod(b.dataset.mod));
+  // the growth restriction check chooses the same Hadlock formula; choosing one there also sets the EFW to come from biometry
+  document.querySelectorAll('#fgr-mod button').forEach(b=>b.onclick=()=>{if(input!=='bio') setInput('bio'); setMod(b.dataset.mod)});
+  FUS.fn.efwModName=()=>H85[efwMod].n;
   document.querySelectorAll('#efw .kd-i').forEach(b=>b.onclick=()=>{const p=$(b.getAttribute('aria-controls')),o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));p.hidden=!o});
   // Clear all in the gestational age bar starts a new scan: it empties the dating and every measurement in every module
   $('ga-clear').onclick=()=>{['ga-w','ga-d','edd','scan'].forEach(id=>{const e=$(id); e.value=''; e.dispatchEvent(new Event('input',{bubbles:true}))});
@@ -11774,7 +11780,7 @@ window.FUS=(function(){
     FUS.sum('fgr','');
     const ga=headerGA(), err=$('fgr-err'); err.hidden=true;
     const E=FUS.get('efw');
-    $('fgr-efw-line').textContent=E?'EFW '+fmtG(E.g)+' g ('+(E.src==='entered'?'entered in Estimated fetal weight':E.src==='Siemer BPD, OFD, FL'?'Siemer 2008, BPD, OFD, FL':E.src)+'), '+cTxt(E.z)+' centile on Hadlock 1991.':'EFW (Hadlock HC, AC, FL) is calculated in Estimated fetal weight.';
+    $('fgr-efw-line').textContent=E?'EFW '+fmtG(E.g)+' g ('+(E.src==='entered'?'entered in Estimated fetal weight':E.src==='Siemer BPD, OFD, FL'?'Siemer 2008, BPD, OFD, FL':E.src)+'), '+cTxt(E.z)+' centile on Hadlock 1991.':(FUS.fn.efwModName?'Enter '+FUS.fn.efwModName().replace(/, (?=[^,]*$)/,' and ')+' for the EFW (Hadlock '+FUS.fn.efwModName()+').':'EFW (Hadlock HC, AC, FL) is calculated in Estimated fetal weight.');
     const prev=readPrev();
     draw(ga,prev);
     const card=$('fgr-card'), crit=$('fgr-crit'), cw=$('fgr-crit-wrap');
@@ -11874,7 +11880,7 @@ window.FUS=(function(){
   $('fgr-edf').addEventListener('change',run);
   ['ga-w','ga-d','edd','scan'].forEach(id=>{const e=$(id); if(e) e.addEventListener('input',run)});
   ['mode-ga','mode-edd'].forEach(id=>{const e=$(id); if(e) e.addEventListener('click',()=>setTimeout(run,0))});
-  $('fgr-clear').onclick=()=>{['fgr-HC','fgr-AC','fgr-FL','fgr-UA','fgr-MCA','fgr-UTL','fgr-UTR','fgr-UTM'].forEach(id=>FUS.fn.clearLinked&&FUS.fn.clearLinked(id));
+  $('fgr-clear').onclick=()=>{['fgr-BPD','fgr-HC','fgr-AC','fgr-FL','fgr-UA','fgr-MCA','fgr-UTL','fgr-UTR','fgr-UTM'].forEach(id=>FUS.fn.clearLinked&&FUS.fn.clearLinked(id));
     $('fgr-edf').value=''; PR.clear(); FUS.setPrev([]); run()};
   run();
 })();
@@ -11886,7 +11892,7 @@ window.FUS=(function(){
   // Enter once: a measurement typed in one module fills the same measurement in every other module where it is empty or was filled this way.
   // A value already in a field that was not copied there (typed by hand, or set by the module) is never overwritten.
   const GROUPS={
-    BPD:['bm-BPD','dt-bpd','bpd','awd-bpd','cns-xBPD','fc-BPD','ht-BPDc','sm-BPD'],
+    BPD:['bm-BPD','dt-bpd','bpd','awd-bpd','cns-xBPD','fc-BPD','ht-BPDc','sm-BPD','fgr-BPD'],
     HC:['bm-HC','hc','dt-hc','cns-xHC','fc-HC','ht-HCc','fgr-HC'],
     AC:['bm-AC','ac','dt-ac','ab-ACc','lb-AC','fgr-AC','ht-ACt'],
     FL:['bm-FL','fl','dt-fl','awd-fl','fc-FL','lb-FEM','sm-FL','fgr-FL'],
